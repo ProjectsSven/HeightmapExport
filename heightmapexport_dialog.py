@@ -41,7 +41,7 @@ except ImportError:
   from qgis.PyQt.QtGui import QColor, QCursor, QDoubleValidator, QIntValidator
   from qgis.PyQt.QtCore import Qt, QLocale
   from qgis.gui import (QgsRubberBand, QgsMessageBar, QgsMapLayerComboBox)
-  from qgis.core import (QgsPointXY, QgsRectangle, QgsProject,
+  from qgis.core import (QgsWkbTypes, QgsPointXY, QgsRectangle, QgsProject,
                          QgsGeometry, QgsCoordinateTransform,
                          QgsCoordinateReferenceSystem, QgsMapLayerProxyModel)
   from .heightmapexport_dialog_base_3 import Ui_HeightmapExportDialog
@@ -394,7 +394,7 @@ class HeightmapExportDialog(QDialog, Ui_HeightmapExportDialog):
         if self.extent:
             self.canvas.scene().removeItem(self.extent)
             self.extent = None
-        self.extent = QgsRubberBand(self.canvas, True)
+        self.extent = QgsRubberBand(self.canvas, QgsWkbTypes.PolygonGeometry)
         if self.QGIS_VERSION == 2:
             points = [QgsPoint(x_max, y_min),
                       QgsPoint(x_max, y_max),
